@@ -2,13 +2,30 @@
 
 A local, manual HTTP site checker with a browser dashboard. Load a JSON site list, run checks, filter the results, and download a report. No accounts, Git automation, scheduler, database, or external Python dependencies.
 
-**v0.1 clean release candidate. Not published; a distribution license must be selected before publication.**
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.1.0-brightgreen.svg)](https://github.com/webidabi-bot/site-monitor/releases/tag/v0.1.0)
 
-## Run
+![Site Monitor showing local test results](docs/screenshots/overview.png)
+
+A focused tool for checking a small set of websites from your own computer. Nothing runs automatically: you choose the targets, start the check, and decide whether to save the results.
+
+## Features
+
+- **Manual checks:** one HTTP GET per site, with up to eight sites checked concurrently.
+- **Clear results:** healthy, slow, redirected, and failed responses shown with text and color.
+- **Your configuration:** open a JSON list or edit it directly in the dashboard.
+- **Adjustable thresholds:** choose the socket timeout and slow-response cutoff.
+- **Useful details:** HTTP codes, response timings, redirect destinations, and network errors.
+- **Focused views:** search names or URLs and filter results by status.
+- **Portable reports:** download the latest completed run as formatted JSON.
+- **Local operation:** no accounts, installation packages, database, telemetry, or cloud service.
+
+## Quick start
 
 Requires Python 3.10 or newer.
 
 ```sh
+git clone https://github.com/webidabi-bot/site-monitor.git
+cd site-monitor
 python3 server.py
 ```
 
@@ -57,7 +74,7 @@ See [examples/sites.json](examples/sites.json).
 
 Checks use HTTP GET, with up to eight concurrent requests. Timing measures the elapsed wait through connection setup and response headers, not a full page load or precise browser performance metric. Response bodies are not stored. HTTPS uses normal certificate verification. Ambient proxy settings, cookies, and credentials are not used. Each site is checked once per run; no retries or uptime history are included.
 
-Reports include schema version, recorded time, thresholds, and per-site URL, status, HTTP code, timing, redirect location, and error. Unknown HTTP code and timing are null after a network failure. A redirect or a restricted endpoint is not automatically evidence that the underlying service is broken.
+Reports include schema version, recorded time, thresholds, and per-site URL, status, HTTP code, timing, redirect location, and error. The download describes the whole completed check, including sites hidden by filters. Unknown HTTP code and timing are null after a network failure. A redirect or a restricted endpoint is not automatically evidence that the underlying service is broken.
 
 ## Privacy
 
@@ -72,3 +89,74 @@ python3 -m unittest discover -s tests -v
 ```
 
 Tests use local HTTP fixtures for healthy, slow, redirected, failed, and timed-out responses, plus validation and dashboard API checks. They do not contact public sites.
+
+## Screenshots
+
+Screenshots use local HTTP fixtures with fictional site labels. Their loopback URLs illustrate the app and are not public demo endpoints.
+
+### Filtered results
+
+![Status filter showing failed test sites](docs/screenshots/filtered.png)
+
+### Mobile layout
+
+<img src="docs/screenshots/mobile.png" alt="Site Monitor on a narrow screen" width="390">
+
+## Report format
+
+A report is a recorded observation. It is separate from the input list and cannot be reopened as a site list in v0.1.
+
+```json
+{
+  "schema": 1,
+  "checkedAt": "2026-11-28T12:00:00+00:00",
+  "timeoutSeconds": 5,
+  "slowMs": 800,
+  "sites": [
+    {
+      "id": "example",
+      "name": "Example website",
+      "url": "https://example.com",
+      "status": "up",
+      "http": 200,
+      "ms": 120,
+      "checkedAt": "2026-11-28T12:00:00+00:00",
+      "redirectTo": null,
+      "error": null
+    }
+  ]
+}
+```
+
+This record is illustrative; it is not a measured result for example.com.
+
+## Troubleshooting and limits
+
+- **Port already in use:** run `python3 server.py --port 8101`, then open the printed address.
+- **Browser cannot connect:** keep the terminal running and use the exact localhost URL. Opening the HTML directly is unsupported.
+- **Invalid site list:** check the field names, unique IDs, allowed URLs, thresholds, and file size above. JSON syntax is checked when opening a file; full site validation runs before requests start.
+- **TLS or connection error:** check connectivity and the target certificate. The app keeps certificate verification enabled.
+- **Redirect result:** the original URL answered with HTTP 3xx; the app does not test the destination.
+- **401, 403, or 429:** authentication or rate limits may explain the result. Checks do not sign in or bypass restrictions.
+- **Slow or timed-out run:** sites run concurrently in groups of up to eight. The timeout applies to socket operations; DNS and multiple connection steps can make the full run take longer.
+- **Refreshing loses results:** there is no automatic persistence. Download the report before leaving.
+
+The local server is required for HTTP checks. A static host such as GitHub Pages alone cannot perform equivalent checks because of browser cross-origin restrictions. v0.1 has no scheduling, alerts, historical uptime, authentication, retries, command-line check command, or public checking endpoint.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `server.py` | Loopback dashboard server and manual-check endpoint |
+| `monitor.py` | Input validation, HTTP probing, and reports |
+| `static/` | Dashboard HTML, styling, and browser interactions |
+| `examples/sites.json` | Public example site list |
+| `tests/test_monitor.py` | Local HTTP fixtures and regression checks |
+
+## Contributing
+
+Report reproducible bugs through [GitHub issues](https://github.com/webidabi-bot/site-monitor/issues). Include fictional or redacted input, the observed result, and your Python version. Run the test suite before submitting a focused pull request. Never attach private site inventories or unreviewed reports.
+
+## License
+
+[MIT](LICENSE). Copyright 2026 Site Monitor contributors.

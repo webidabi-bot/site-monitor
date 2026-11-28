@@ -1,6 +1,6 @@
 # v0.1 clean snapshot audit
 
-Prepared 2026-11-28. Local release candidate; not published.
+Prepared 2026-11-28. Clean source snapshot prepared for the v0.1 release.
 
 ## Scope
 
@@ -25,4 +25,4 @@ Browser verification on the review checkout covered file loading, manual runs, f
 
 ## Publication boundary
 
-Fresh local Git history uses a neutral contributor identity. No remote is configured. No distribution license has been selected; select and add one before publication. Local caches, browser artifacts, fixture reports, imported data, and development history are excluded from the source archive.
+Fresh local Git history uses a neutral contributor identity. The release uses the MIT license. Local caches, browser artifacts, fixture reports, imported data, and development history are excluded from the source archive.
