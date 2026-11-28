@@ -1,0 +1,8 @@
+{
+  "timeoutSeconds": 5,
+  "slowMs": 800,
+  "sites": [
+    {"id": "example", "name": "Example website", "url": "https://example.com"},
+    {"id": "example-http", "name": "Example over HTTP", "url": "http://example.com"}
+  ]
+}
