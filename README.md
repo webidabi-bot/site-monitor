@@ -8,6 +8,12 @@ A local, manual HTTP site checker with a browser dashboard. Load a JSON site lis
 
 A focused tool for checking a small set of websites from your own computer. Nothing runs automatically: you choose the targets, start the check, and decide whether to save the results.
 
+## Browser demo
+
+**[Try Site Monitor in your browser](https://webidabi-bot.github.io/site-monitor/)**
+
+Explore the dashboard with clearly labeled fictional results: statuses, search, filters, and JSON report downloads. The hosted demo does not check websites or accept your own site lists. Downloaded demo reports include `demo: true`. For real HTTP checks and your own JSON files, run the local Python app below.
+
 ## Features
 
 - **Manual checks:** one HTTP GET per site, with up to eight sites checked concurrently.
@@ -160,3 +166,7 @@ Report reproducible bugs through [GitHub issues](https://github.com/webidabi-bot
 ## License
 
 [MIT](LICENSE). Copyright 2026 Site Monitor contributors.
+
+## Demo hosting
+
+GitHub Pages publishes the static sample-data demo from `main` after tests pass. Build it locally with `python3 scripts/build_demo.py`; serve `dist/` with a static server to preview. The demo shares the dashboard renderer with the local app and reads only bundled fictional JSON. It does not expose a public probing service.

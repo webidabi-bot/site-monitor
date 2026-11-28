@@ -1,0 +1,31 @@
+{
+  "timeoutSeconds": 5,
+  "slowMs": 800,
+  "sites": [
+    {
+      "id": "community",
+      "name": "Community website",
+      "url": "https://community.example.com"
+    },
+    {
+      "id": "docs",
+      "name": "Documentation",
+      "url": "https://docs.example.com"
+    },
+    {
+      "id": "old-address",
+      "name": "Old address",
+      "url": "https://old.example.com"
+    },
+    {
+      "id": "missing",
+      "name": "Missing page",
+      "url": "https://community.example.com/missing"
+    },
+    {
+      "id": "offline",
+      "name": "Unresponsive service",
+      "url": "https://offline.example.com"
+    }
+  ]
+}

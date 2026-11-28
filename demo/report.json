@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "demo": true,
+  "note": "Fictional sample responses. No websites were checked.",
+  "checkedAt": "2026-11-28T12:00:00+00:00",
+  "timeoutSeconds": 5,
+  "slowMs": 800,
+  "sites": [
+    {
+      "id": "community",
+      "name": "Community website",
+      "url": "https://community.example.com",
+      "status": "up",
+      "http": 200,
+      "ms": 120,
+      "checkedAt": "2026-11-28T12:00:00+00:00",
+      "redirectTo": null,
+      "error": null
+    },
+    {
+      "id": "docs",
+      "name": "Documentation",
+      "url": "https://docs.example.com",
+      "status": "slow",
+      "http": 200,
+      "ms": 1250,
+      "checkedAt": "2026-11-28T12:00:00+00:00",
+      "redirectTo": null,
+      "error": null
+    },
+    {
+      "id": "old-address",
+      "name": "Old address",
+      "url": "https://old.example.com",
+      "status": "redirect",
+      "http": 302,
+      "ms": 90,
+      "checkedAt": "2026-11-28T12:00:00+00:00",
+      "redirectTo": "https://community.example.com",
+      "error": null
+    },
+    {
+      "id": "missing",
+      "name": "Missing page",
+      "url": "https://community.example.com/missing",
+      "status": "down",
+      "http": 404,
+      "ms": 140,
+      "checkedAt": "2026-11-28T12:00:00+00:00",
+      "redirectTo": null,
+      "error": null
+    },
+    {
+      "id": "offline",
+      "name": "Unresponsive service",
+      "url": "https://offline.example.com",
+      "status": "down",
+      "http": null,
+      "ms": null,
+      "checkedAt": "2026-11-28T12:00:00+00:00",
+      "redirectTo": null,
+      "error": "Illustrative timeout"
+    }
+  ]
+}
