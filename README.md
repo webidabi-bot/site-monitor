@@ -4,6 +4,8 @@ A local, manual HTTP site checker with a browser dashboard. Load a JSON site lis
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.1.0-brightgreen.svg)](https://github.com/webidabi-bot/site-monitor/releases/tag/v0.1.0)
 
+**[Try the browser demo (sample data)](https://webidabi-bot.github.io/site-monitor/)** · [Download v0.1.0](https://github.com/webidabi-bot/site-monitor/releases/tag/v0.1.0) · [Report an issue](https://github.com/webidabi-bot/site-monitor/issues)
+
 ![Site Monitor showing local test results](docs/screenshots/overview.png)
 
 A focused tool for checking a small set of websites from your own computer. Nothing runs automatically: you choose the targets, start the check, and decide whether to save the results.
@@ -16,7 +18,7 @@ Explore the dashboard with clearly labeled fictional results: statuses, search, 
 
 ## Features
 
-- **Manual checks:** one HTTP GET per site, with up to eight sites checked concurrently.
+- **Local manual checks:** one HTTP GET per site, with up to eight sites checked concurrently. The hosted demo uses fixed fictional results.
 - **Clear results:** healthy, slow, redirected, and failed responses shown with text and color.
 - **Your configuration:** open a JSON list or edit it directly in the dashboard.
 - **Adjustable thresholds:** choose the socket timeout and slow-response cutoff.

@@ -1,6 +1,6 @@
 # v0.1 review
 
-Standalone local application. No publication or deployment is included.
+Local checking application with a separate hosted sample-data demo. This document records the v0.1 review scope.
 
 Try loading a JSON site list, editing thresholds, running a check, searching/filtering results, and downloading the report. Try invalid JSON and duplicate IDs; the previous list or report should remain available. Refresh should return to the example without starting any network checks.
 
